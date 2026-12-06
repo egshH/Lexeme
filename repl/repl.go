@@ -14,30 +14,33 @@ import (
 const prompt = ">> "
 
 func Start(in io.Reader, out io.Writer) {
-	scanner := bufio.NewScanner(in)
+	reader := bufio.NewReader(in)
 	env := object.NewEnvironment()
-	if scanner.Err() != nil {
-		panic(scanner.Err())
-	}
-
+	env.SetInput(reader)
+	env.SetOutput(out)
+	env.SetArgs(nil)
 	for {
 		fmt.Fprint(out, prompt)
-		scanned := scanner.Scan()
-		if !scanned {
+		line, err := reader.ReadString('\n')
+		if err != nil && err != io.EOF {
+			fmt.Fprintln(out, "input error:", err)
 			return
 		}
-
-		line := scanner.Text()
-		l := lexer.New(line)
-
-		p := parser.New(l)
+		if len(line) == 0 && err == io.EOF {
+			return
+		}
+		p := parser.New(lexer.New(line))
 		program := p.ParseProgram()
 		if len(p.Errors()) != 0 {
 			printParserErrors(out, p.Errors())
-			continue
-		}
-		if evaluated := evaluator.Eval(program, env); evaluated != nil {
+		} else if evaluated := evaluator.Eval(program, env); evaluated != nil {
+			if evaluated.Type() == object.EXIT_OBJ {
+				return
+			}
 			fmt.Fprintln(out, evaluated.Inspect())
+		}
+		if err == io.EOF {
+			return
 		}
 	}
 }

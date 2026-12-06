@@ -15,9 +15,14 @@ let input = ""
 let n = ""
 
 for (n != val) {
-    input = scanln() // getting use input
-    n = atoi(input)  // parsing input into INTEGER
+	try {
+		print("Type a number: ")
+		input = scanln() // getting use input
+		n = atoi(input)  // parsing input into INTEGER
 
-    const res = guess(n)
-    pritn(res)
+		const res = guess(n)
+		println(res)
+	} catch(_) {
+		println("ERROR: not a number")
+	}
 }

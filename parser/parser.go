@@ -152,7 +152,11 @@ func (p *Parser) ParseProgram() *ast.Program {
 func (p *Parser) parseStatement() ast.Statement {
 	switch p.curToken.Type {
 	case token.FOR:
-		return p.parseForStatement()
+		stmt := p.parseForStatement()
+		if p.peekTokenIs(token.SEMICOLON) {
+			p.nextToken()
+		}
+		return stmt
 	case token.BREAK:
 		return p.parseBreakStatement()
 	case token.CONTINUE:
@@ -160,7 +164,11 @@ func (p *Parser) parseStatement() ast.Statement {
 	case token.CONST:
 		return p.parseConstStatement()
 	case token.TRY:
-		return p.parseTryStatement()
+		stmt := p.parseTryStatement()
+		if p.peekTokenIs(token.SEMICOLON) {
+			p.nextToken()
+		}
+		return stmt
 	case token.LET:
 		return p.parseLetStatement()
 	case token.RETURN:

@@ -117,18 +117,6 @@ func TestErrors(t *testing.T) {
 		{"missing || true", "identifier not found: missing"},
 		{"let a = 5 + true; 99", "type mismatch: INTEGER + BOOLEAN"},
 		{"return 1 / 0; 99", "division by zero"},
-		{"fn() {}", "evaluation not implemented for *ast.FunctionLiteral"},
-		{"f()", "evaluation not implemented for *ast.CallExpression"},
-		{"[]", "evaluation not implemented for *ast.ArrayLiteral"},
-		{"{}", "evaluation not implemented for *ast.HashLiteral"},
-		{`"hello"`, "evaluation not implemented for *ast.StringLiteral"},
-		{"for {}", "evaluation not implemented for *ast.ForStatement"},
-		{"try {}", "evaluation not implemented for *ast.TryStatement"},
-		{"const a = 1", "evaluation not implemented for *ast.ConstStatement"},
-		{"a = 1", "evaluation not implemented for *ast.AssignExpression"},
-		{"a++", "evaluation not implemented for *ast.PostfixExpression"},
-		{"break", "evaluation not implemented for *ast.BreakStatement"},
-		{"continue", "evaluation not implemented for *ast.ContinueStatement"},
 	} {
 		t.Run(tt.input, func(t *testing.T) {
 			got := evaluate(t, tt.input, object.NewEnvironment())

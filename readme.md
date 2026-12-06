@@ -174,7 +174,7 @@ try{
 }
 ```
 
-Errors are different types. They are similar to strings, but errors.
+Runtime errors stop the script unless handled by `try/catch`. The catch binding contains the error message as a string.
 You can provide any name in brackets and error message will be assigned to it. This error is constant, you **can't** reassign it!
 
 Also, you can ignore `catch` block:
@@ -184,3 +184,25 @@ try {
 	print(data)
 } // Error will be ignored
 ```
+
+### Built-in functions
+
+| Function | Behavior |
+| --- | --- |
+| `print(...)`, `println(...)` | Concatenate inspected values; `println` adds a final newline. |
+| `scanln()` | Read one input line, excluding its line ending. |
+| `exit(...)` | Print values and stop execution successfully. |
+| `args()` | Script arguments as strings; the first element is the script path. Empty in the REPL. |
+| `len(string_or_array)` | Byte length of a string or number of array elements. |
+| `first(array)`, `last(array)` | First/last element; `null` for an empty array. |
+| `tail(array)`, `pop(array)` | New array without the first/last element; `null` for an empty input. |
+| `push(array, value)` | New array with an extra element; leaves the input unchanged. |
+| `atoi(string)` | Parse a signed decimal integer. |
+| `itoa(integer)` | HMP character conversion: `itoa(65)` is `"A"`. |
+| `rand(min, max)` | Random integer in `[min, max)`; requires `min < max`. |
+| `exists(path)` | Whether a file or directory exists. |
+| `create(path)`, `read(path)` | Create/truncate a file, or read its contents as a string. |
+| `write(path, text)` | Create or replace a file's contents. |
+| `delete(path)`, `rename(old, new)` | Remove a file/empty directory, or rename an entry. |
+
+Strings are indexed by byte, as in HMP. Reading beyond a string or array returns `null`. Hash keys can be strings, integers or booleans. Missing hash entries also return `null`.
